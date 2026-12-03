@@ -146,10 +146,10 @@ export function AssistantWidget() {
           ].join(" ")}
         >
           <header className="flex items-center gap-[12px] [padding:14px_10px_14px_16px] text-white bg-[linear-gradient(135deg,var(--blue)_0%,var(--blue-deep)_100%)]">
-            <span className="relative flex-none">
+            {msgs.length > 0 && <span className="relative flex-none">
               <Image unoptimized src={AVATAR} alt="" width={46} height={46} className="w-[46px] h-[46px] rounded-full bg-[#e3ebff] [box-shadow:0_0_0_2px_rgba(255,255,255,.35)]" />
               <span className="absolute right-[0px] bottom-[1px] w-[12px] h-[12px] rounded-full bg-[#3ddc84] [box-shadow:0_0_0_2px_var(--blue-deep)]" aria-hidden />
-            </span>
+            </span>}
             <div className="flex-1 min-w-0">
               <p className="m-0 font-display font-bold text-[17px] tracking-[-.02em] leading-[1.15]">Asistente de Daury</p>
               <p className="m-0 mt-[2px] text-[12.5px] opacity-85">En línea · responde en segundos</p>
@@ -204,7 +204,7 @@ export function AssistantWidget() {
               </Bubble>
             )}
             {showFollowUps && (
-              <div className="flex flex-wrap gap-[6px] pl-[38px]">
+              <div className="flex flex-wrap gap-[6px]">
                 {pending.slice(0, 3).map((s) => (
                   <button key={s.text} type="button" onClick={() => send(s.text)} className="[padding:7px_12px] rounded-full bg-[var(--surface)] [border:1px_solid_var(--rule)] text-[13px] font-medium text-ink cursor-pointer [&:hover]:[border-color:var(--blue)] [&:hover]:[color:var(--blue)]">
                     {s.text}
@@ -270,8 +270,7 @@ function Bubble({ role, tail, children }: { role: "user" | "bot"; tail?: boolean
   if (role === "user")
     return <div className={`self-end max-w-[82%] [padding:10px_14px] rounded-[20px] ${tail ? "rounded-br-[6px]" : ""} bg-brand [color:#fff] text-[15px] leading-[1.45] whitespace-pre-wrap [overflow-wrap:anywhere] [animation:l-assist-up_.25s_var(--ease)_both]`}>{children}</div>;
   return (
-    <div className="flex items-end gap-[8px] max-w-[92%] [animation:l-assist-up_.25s_var(--ease)_both]">
-      {tail ? <Image unoptimized src={AVATAR} alt="" width={30} height={30} className="w-[30px] h-[30px] flex-none rounded-full bg-[#e3ebff]" /> : <span className="w-[30px] flex-none" />}
+    <div className="max-w-[90%] [animation:l-assist-up_.25s_var(--ease)_both]">
       <div className={`[padding:11px_14px] rounded-[20px] ${tail ? "rounded-bl-[6px]" : ""} bg-[var(--surface)] [box-shadow:0_1px_2px_rgba(15,16,29,.06),0_0_0_1px_var(--rule)] text-ink text-[15px] leading-[1.5] [overflow-wrap:anywhere]`}>{children}</div>
     </div>
   );
