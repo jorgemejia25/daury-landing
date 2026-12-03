@@ -10,7 +10,7 @@ import { askAssistant } from "@/features/landing/actions/assistant";
 
 type Msg = { role: "user" | "bot"; text: string; error?: boolean; handoff?: boolean };
 
-const AVATAR = "/images/brand/mascota/daury-atendiendo-avatar.gif";
+const AVATAR = "/images/brand/mascota/daury-atendiendo-avatar.webp";
 const CONTACT = "info@daury.cloud";
 const SID_KEY = "daury.assistant.sid";
 const MSGS_KEY = "daury.assistant.msgs";
@@ -260,7 +260,7 @@ export function AssistantWidget() {
           {open ? (
             <svg key="x" className="[animation:l-assist-icon_.35s_var(--spring)_both]" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" strokeWidth="2.4" strokeLinecap="round" aria-hidden><path d="M6 9l6 6 6-6" /></svg>
           ) : (
-            <Image key="a" unoptimized priority src={AVATAR} alt="" width={68} height={68} className={`w-full h-full rounded-full ${shown ? "[animation:l-assist-icon_.4s_var(--spring)_both]" : ""}`} />
+            <Image key="a" unoptimized src={AVATAR} alt="" width={68} height={68} className={`w-full h-full rounded-full ${shown ? "[animation:l-assist-icon_.4s_var(--spring)_both]" : ""}`} />
           )}
         </button>
       </div>
