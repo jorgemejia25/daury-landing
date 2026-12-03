@@ -15,12 +15,7 @@ const CONTACT = "info@daury.cloud";
 const SID_KEY = "daury.assistant.sid";
 const MSGS_KEY = "daury.assistant.msgs";
 const TEASER_KEY = "daury.assistant.teaser";
-const SUGGESTIONS: { icon: string; text: string }[] = [
-  { icon: "💡", text: "¿Qué es Daury?" },
-  { icon: "💳", text: "¿Cuánto cuesta?" },
-  { icon: "📶", text: "¿Funciona sin internet?" },
-  { icon: "🏥", text: "Tengo una clínica" },
-];
+const SUGGESTIONS = ["¿Qué es Daury?", "¿Cuánto cuesta?", "¿Funciona sin internet?", "Tengo una clínica"];
 
 const store = {
   get(k: string, s: Storage | null = null) { try { return (s ?? localStorage).getItem(k); } catch { return null; } },
@@ -28,6 +23,9 @@ const store = {
 };
 const session = () => { try { return sessionStorage; } catch { return null; } };
 const newId = () => (crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`).replace(/[^A-Za-z0-9-]/g, "").padEnd(16, "0").slice(0, 64);
+
+// Sin emojis en el chat de la landing.
+const stripEmoji = (t: string) => t.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]/gu, "").replace(/[ \t]+$/gm, "").replace(/ {2,}/g, " ");
 
 // Texto del bot -> nodos seguros: *negrita*, listas con "- ", enlaces y correos.
 function inline(s: string, key: string) {
@@ -46,7 +44,7 @@ function Rich({ text }: { text: string }) {
     if (list.length) blocks.push(<ul key={`u${blocks.length}`} className="m-0 [padding:2px_0_0_18px] list-disc [&>li+li]:mt-[4px]">{list.map((l, i) => <li key={i}>{inline(l, `l${blocks.length}-${i}`)}</li>)}</ul>);
     list = [];
   };
-  for (const raw of text.split("\n")) {
+  for (const raw of stripEmoji(text).split("\n")) {
     const line = raw.trim();
     const item = line.match(/^[-•*]\s+(.*)$/);
     if (item) { list.push(item[1]); continue; }
@@ -128,7 +126,7 @@ export function AssistantWidget() {
   const reset = () => { sid.current = newId(); store.set(SID_KEY, sid.current); setMsgs([]); setInput(""); };
   const lastUser = [...msgs].reverse().find((m) => m.role === "user")?.text ?? "";
   const asked = new Set(msgs.filter((m) => m.role === "user").map((m) => m.text));
-  const pending = SUGGESTIONS.filter((s) => !asked.has(s.text));
+  const pending = SUGGESTIONS.filter((s) => !asked.has(s));
   const showFollowUps = !busy && msgs.length > 0 && msgs[msgs.length - 1].role === "bot" && !msgs[msgs.length - 1].error && pending.length > 0;
 
   return (
@@ -168,13 +166,13 @@ export function AssistantWidget() {
             {msgs.length === 0 ? (
               <div className="flex flex-col items-center text-center [padding:8px_6px_4px] [animation:landing-pop_.45s_var(--spring)_both]">
                 <Image unoptimized src={AVATAR} alt="" width={112} height={112} className="w-[112px] h-[112px] rounded-full bg-[#e3ebff] [box-shadow:0_10px_30px_-10px_rgba(35,88,232,.45)]" />
-                <p className="m-0 mt-[14px] font-display font-bold text-[21px] tracking-[-.02em] text-ink">¡Hola! Soy Daury 👋</p>
+                <p className="m-0 mt-[14px] font-display font-bold text-[21px] tracking-[-.02em] text-ink">¡Hola! Soy Daury</p>
                 <p className="m-0 mt-[6px] max-w-[290px] text-[14.5px] leading-[1.45] text-[var(--ink-soft)]">Te ayudo a conocer la app, los planes y cómo empezar. ¿Qué te gustaría saber?</p>
                 <div className="grid grid-cols-2 gap-[8px] w-full mt-[18px]">
                   {SUGGESTIONS.map((s) => (
-                    <button key={s.text} type="button" onClick={() => send(s.text)}
-                      className="flex flex-col items-start gap-[6px] text-left [padding:12px] rounded-[16px] bg-[var(--surface)] [border:1px_solid_var(--rule)] text-[14px] font-semibold leading-[1.25] text-ink cursor-pointer [transition:border-color_.15s,transform_.15s] [&:hover]:[border-color:var(--blue)] [&:active]:[transform:scale(.97)]">
-                      <span className="text-[18px] leading-none" aria-hidden>{s.icon}</span>{s.text}
+                    <button key={s} type="button" onClick={() => send(s)}
+                      className="flex items-center text-left [padding:12px_14px] min-h-[56px] rounded-[16px] bg-[var(--surface)] [border:1px_solid_var(--rule)] text-[14px] font-semibold leading-[1.25] text-ink cursor-pointer [transition:border-color_.15s,transform_.15s] [&:hover]:[border-color:var(--blue)] [&:active]:[transform:scale(.97)]">
+                      {s}
                     </button>
                   ))}
                 </div>
@@ -185,12 +183,12 @@ export function AssistantWidget() {
                   {m.role === "bot" ? <Rich text={m.text} /> : m.text}
                   {m.error && i === msgs.length - 1 && !busy && (
                     <button type="button" onClick={() => send(lastUser, true)} className="mt-[10px] inline-flex items-center gap-[6px] [padding:7px_12px] rounded-full bg-[var(--surface)] [border:1px_solid_var(--rule)] text-[13px] font-semibold [color:var(--blue)] cursor-pointer">
-                      ↻ Reintentar
+                      Reintentar
                     </button>
                   )}
                   {m.handoff && (
                     <a href={`mailto:${CONTACT}`} className="mt-[10px] flex items-center justify-center gap-[6px] [padding:9px_12px] rounded-[12px] bg-brand [color:#fff] text-[13.5px] font-semibold no-underline">
-                      ✉️ Escribir al equipo
+                      Escribir al equipo
                     </a>
                   )}
                 </Bubble>
@@ -206,8 +204,8 @@ export function AssistantWidget() {
             {showFollowUps && (
               <div className="flex flex-wrap gap-[6px]">
                 {pending.slice(0, 3).map((s) => (
-                  <button key={s.text} type="button" onClick={() => send(s.text)} className="[padding:7px_12px] rounded-full bg-[var(--surface)] [border:1px_solid_var(--rule)] text-[13px] font-medium text-ink cursor-pointer [&:hover]:[border-color:var(--blue)] [&:hover]:[color:var(--blue)]">
-                    {s.text}
+                  <button key={s} type="button" onClick={() => send(s)} className="[padding:7px_12px] rounded-full bg-[var(--surface)] [border:1px_solid_var(--rule)] text-[13px] font-medium text-ink cursor-pointer [&:hover]:[border-color:var(--blue)] [&:hover]:[color:var(--blue)]">
+                    {s}
                   </button>
                 ))}
               </div>
@@ -236,7 +234,7 @@ export function AssistantWidget() {
           <div className="relative [padding:10px_34px_10px_14px] rounded-[16px] rounded-br-[4px] bg-[var(--surface)] [box-shadow:0_10px_30px_-8px_rgba(15,16,29,.25),0_0_0_1px_var(--rule)] [animation:landing-pop_.45s_var(--spring)_both] [transform-origin:bottom_right] mb-[10px] max-w-[220px]">
             <button type="button" onClick={toggle} className="text-left [border:0] p-0 bg-transparent cursor-pointer font-sans">
               <span className="block text-[14px] font-bold text-ink">¿Tienes dudas?</span>
-              <span className="block text-[13px] text-[var(--ink-soft)]">Pregúntame sobre Daury 💬</span>
+              <span className="block text-[13px] text-[var(--ink-soft)]">Pregúntame sobre Daury</span>
             </button>
             <button type="button" onClick={hideTeaser} aria-label="Ocultar mensaje" className="absolute top-[6px] right-[6px] grid place-items-center w-[24px] h-[24px] rounded-full [border:0] bg-transparent text-[var(--ink-mute)] cursor-pointer [&:hover]:bg-[var(--soft)]">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg>
