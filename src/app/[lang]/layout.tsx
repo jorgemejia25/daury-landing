@@ -10,6 +10,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { Header } from "@/features/landing/components/organisms/Header";
 import { Footer } from "@/features/landing/components/organisms/Footer";
 import { Motion } from "@/features/landing/components/templates/Motion";
+import { AssistantWidget } from "@/features/landing/components/organisms/AssistantWidget";
 import "@/styles/globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -114,6 +115,8 @@ export default async function RootLayout({ children, params }: Props) {
         <main id="contenido">{children}</main>
         <Footer t={t} lang={lang} />
         <Motion />
+        {/* Asistente virtual: el bot responde en español; se activa al configurar DAURY_BOT_URL y DAURY_BOT_KEY. */}
+        {lang === "es" && process.env.DAURY_BOT_URL && process.env.DAURY_BOT_KEY ? <AssistantWidget /> : null}
         <Analytics />
         <SpeedInsights />
       </body>
