@@ -10,7 +10,7 @@ import { askAssistant } from "@/features/landing/actions/assistant";
 
 type Msg = { role: "user" | "bot"; text: string; error?: boolean; handoff?: boolean };
 
-const AVATAR = "/images/brand/mascota/daury-atendiendo-avatar.gif";
+const AVATAR = "/images/brand/mascota/daury-atendiendo-avatar.webp";
 const CONTACT = "info@daury.cloud";
 const SID_KEY = "daury.assistant.sid";
 const MSGS_KEY = "daury.assistant.msgs";
@@ -57,6 +57,9 @@ function Rich({ text }: { text: string }) {
 
 export function AssistantWidget() {
   const [open, setOpen] = useState(false);
+  // "shown" mantiene el panel montado mientras corre la animación de cierre hacia la burbuja.
+  const [shown, setShown] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -69,7 +72,7 @@ export function AssistantWidget() {
   // Burbuja "¿Tienes dudas?": aparece a los 4 s, una vez por sesión del navegador.
   useEffect(() => {
     if (store.get(TEASER_KEY, session())) return;
-    const t = setTimeout(() => setTeaser(true), 4000);
+    const t = setTimeout(() => { if (!loaded.current) setTeaser(true); }, 4000);
     return () => clearTimeout(t);
   }, []);
   const hideTeaser = () => { setTeaser(false); store.set(TEASER_KEY, "1", session()); };
@@ -83,8 +86,16 @@ export function AssistantWidget() {
       store.set(SID_KEY, sid.current);
       try { const saved = JSON.parse(store.get(MSGS_KEY) || "[]"); if (Array.isArray(saved)) setMsgs(saved.filter((m) => !m.error).slice(-30)); } catch {}
     }
-    setOpen((o) => !o);
+    if (open) close();
+    else { clearTimeout(closeTimer.current); setShown(true); setOpen(true); }
   }
+  function close() {
+    setOpen(false);
+    clearTimeout(closeTimer.current);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    closeTimer.current = setTimeout(() => setShown(false), reduce ? 0 : 280);
+  }
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
 
   useEffect(() => {
     if (loaded.current) store.set(MSGS_KEY, JSON.stringify(msgs.filter((m) => !m.error).slice(-30)));
@@ -95,7 +106,7 @@ export function AssistantWidget() {
     if (!open) return;
     // En móvil no se enfoca solo, para no abrir el teclado encima de las sugerencias.
     if (matchMedia("(min-width: 640px)").matches) inputRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
     addEventListener("keydown", onKey);
     // Bloquea el scroll de la página detrás del chat a pantalla completa (móvil).
     const mobile = matchMedia("(max-width: 639px)").matches;
@@ -131,16 +142,17 @@ export function AssistantWidget() {
 
   return (
     <div className="l-assist font-sans">
-      {open && (
+      {shown && (
         <section
-          role="dialog" aria-modal="false" aria-label="Asistente virtual de Daury"
+          role="dialog" aria-modal="false" aria-label="Asistente virtual de Daury" aria-hidden={!open || undefined}
           className={[
             "l-assist--panel fixed z-[160] motion-reduce:[animation:none] flex flex-col bg-[var(--surface)] overflow-hidden",
             // móvil: pantalla completa
-            "inset-0 h-[100dvh] [padding-top:env(safe-area-inset-top)] [animation:l-assist-up_.32s_var(--ease)_both]",
+            "inset-0 h-[100dvh] [padding-top:env(safe-area-inset-top)] [transform-origin:calc(100%_-_50px)_calc(100%_-_50px)]",
+            open ? "[animation:l-assist-in_.42s_cubic-bezier(.2,.9,.25,1.04)_both]" : "pointer-events-none [animation:l-assist-out_.28s_cubic-bezier(.5,0,.75,0)_both]",
             // escritorio: panel flotante
             "sm:inset-auto sm:right-[24px] sm:bottom-[108px] sm:w-[400px] sm:h-[min(640px,calc(100dvh-140px))] sm:rounded-[28px] sm:[padding-top:0]",
-            "sm:[box-shadow:0_30px_80px_-20px_rgba(15,16,29,.35),0_0_0_1px_var(--rule)] sm:[animation:landing-pop_.35s_var(--spring)_both] sm:[transform-origin:bottom_right]",
+            "sm:[box-shadow:0_30px_80px_-20px_rgba(15,16,29,.35),0_0_0_1px_var(--rule)] sm:[transform-origin:calc(100%_-_34px)_calc(100%_+_50px)]",
           ].join(" ")}
         >
           <header className="flex items-center gap-[12px] [padding:14px_10px_14px_16px] text-white bg-[linear-gradient(135deg,var(--blue)_0%,var(--blue-deep)_100%)]">
@@ -157,7 +169,7 @@ export function AssistantWidget() {
                 <path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" />
               </IconBtn>
             )}
-            <IconBtn onClick={() => setOpen(false)} label="Cerrar chat">
+            <IconBtn onClick={close} label="Cerrar chat">
               <path d="M6 6l12 12M18 6L6 18" />
             </IconBtn>
           </header>
@@ -246,9 +258,9 @@ export function AssistantWidget() {
           className="l-assist--fab relative grid place-items-center w-[68px] h-[68px] flex-none rounded-full [border:0] p-0 bg-[#e3ebff] cursor-pointer [box-shadow:0_10px_30px_rgba(35,88,232,.35),0_0_0_3px_#fff] [transition:transform_.3s_var(--spring)] [&:hover]:[transform:scale(1.06)] [&:active]:[transform:scale(.96)]"
         >
           {open ? (
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" strokeWidth="2.4" strokeLinecap="round" aria-hidden><path d="M6 9l6 6 6-6" /></svg>
+            <svg key="x" className="[animation:l-assist-icon_.35s_var(--spring)_both]" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" strokeWidth="2.4" strokeLinecap="round" aria-hidden><path d="M6 9l6 6 6-6" /></svg>
           ) : (
-            <Image unoptimized priority src={AVATAR} alt="" width={68} height={68} className="w-full h-full rounded-full" />
+            <Image key="a" unoptimized src={AVATAR} alt="" width={68} height={68} className={`w-full h-full rounded-full ${shown ? "[animation:l-assist-icon_.4s_var(--spring)_both]" : ""}`} />
           )}
         </button>
       </div>
