@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/ui/atoms/Logo";
 import { Icon } from "@/ui/atoms/Icon";
 import { LanguageSwitcher } from "@/features/landing/components/molecules/LanguageSwitcher";
-import { pages, site } from "@/lib/site";
+import { addressLine, legalPages, pages, site } from "@/lib/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
@@ -35,6 +35,22 @@ export function Footer({ t, lang }: { t: Dictionary; lang: Locale }) {
               <Link href={`/${lang}/contact#acceso`}>{n.earlyAccess}</Link>
               <a href={`mailto:${site.email}`}>{n.contact}</a>
             </nav>
+            <nav className={"l-footer--col flex flex-col gap-[10px] [&_a]:[color:rgba(255,_255,_255,_.62)] [&_a]:no-underline [&_a]:text-[16px] [&_a]:font-medium [&_a]:[transition:color_.2s] [&_a:hover]:[color:#fff]"} aria-label={t.footer.legal}>
+              <b className={"l-footer--heading mb-[6px] text-[14px] font-bold [color:#fff]"}>{t.footer.legal}</b>
+              {legalPages.map((p) => (
+                <Link key={p.key} href={`/${lang}${p.path}`}>
+                  {t.pages[p.key].title}
+                </Link>
+              ))}
+            </nav>
+            <address className={"l-footer--col not-italic flex flex-col gap-[10px] text-[16px] font-medium [color:rgba(255,_255,_255,_.62)] [&_a]:[color:rgba(255,_255,_255,_.62)] [&_a]:no-underline [&_a]:[transition:color_.2s] [&_a:hover]:[color:#fff]"}>
+              <b className={"l-footer--heading mb-[6px] text-[14px] font-bold [color:#fff]"}>{t.footer.contact}</b>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+              <a href={site.phone.href} aria-label={`${t.footer.phone}: ${site.phone.display}`}>
+                {site.phone.display}
+              </a>
+              <span aria-label={`${t.footer.address}: ${addressLine}`}>{addressLine}</span>
+            </address>
             <LanguageSwitcher lang={lang} label={n.language} variant="footer" />
           </div>
         </div>

@@ -111,6 +111,28 @@ export default async function RootLayout({ children, params }: Props) {
         <a href="#contenido" className={"l-skip-link absolute left-[16px] top-[-100px] z-[200] [padding:12px_18px] rounded-[14px] bg-ink [color:#fff] font-bold no-underline [&:focus]:top-[16px]"}>
           {t.nav.skip}
         </a>
+        <script
+          type="application/ld+json"
+          // Datos de la organización para buscadores: mismo dominio, correo, teléfono y sede que el resto del sitio.
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: site.name,
+              url: site.url,
+              logo: `${site.url}/icon.svg`,
+              email: site.email,
+              telephone: site.phone.display,
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: site.address.locality,
+                addressRegion: site.address.region,
+                addressCountry: site.address.country,
+              },
+              description: t.meta.shortDescription,
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
         <Header lang={lang} t={t.nav} />
         <main id="contenido">{children}</main>
         <Footer t={t} lang={lang} />

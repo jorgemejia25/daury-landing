@@ -3,7 +3,7 @@ import { isLocale, locales, ogLocales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { site } from "@/lib/site";
 
-type PageKey = "about" | "pricing" | "contact";
+type PageKey = "about" | "pricing" | "contact" | "privacy" | "terms";
 
 /** Metadatos de una subpágina: título, descripción y alternativas por idioma. */
 export async function pageMetadata(params: Promise<{ lang: string }>, key: PageKey): Promise<Metadata> {

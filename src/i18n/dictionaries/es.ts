@@ -31,6 +31,14 @@ const es = {
       title: "Contacto y acceso anticipado",
       description: "Pide acceso anticipado a Daury o escríbenos: familias, centros de cuidado, alianzas y prensa.",
     },
+    privacy: {
+      title: "Política de privacidad",
+      description: "Cómo Daury recoge, usa y protege tus datos y los de la persona que cuidas.",
+    },
+    terms: {
+      title: "Términos de servicio",
+      description: "Las condiciones para usar Daury, su app y este sitio.",
+    },
   },
   nav: {
     home: "Inicio",
@@ -326,6 +334,17 @@ const es = {
     nav: "Pie de página",
     country: "Guatemala",
     madeWith: "Hecho con cariño para quien cuida",
+    legal: "Legal",
+    contact: "Contacto",
+    phone: "Teléfono",
+    address: "Dirección",
+  },
+  legal: {
+    eyebrow: "Legal",
+    updated: "Última actualización",
+    toc: "En esta página",
+    /** Aviso cuando el documento se muestra en otro idioma (vacío si está traducido). */
+    languageNote: "",
   },
   notFound: {
     meta: "Página no encontrada",

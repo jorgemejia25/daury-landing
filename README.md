@@ -1,6 +1,6 @@
 # Daury — Landing
 
-Landing de [Daury](https://daury.app): cuidado familiar organizado. Hecho en Guatemala.
+Landing de [Daury](https://daury.cloud): cuidado familiar organizado. Hecho en Guatemala.
 
 ## Daury Wiki
 
@@ -112,7 +112,7 @@ Requiere Node 20.9 o superior.
 
 | Variable | Uso |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Dominio público (canonical, sitemap, OG). Por defecto `https://daury.app` |
+| `NEXT_PUBLIC_SITE_URL` | Dominio público (canonical, sitemap, OG). Por defecto `https://daury.cloud` |
 | `RESEND_API_KEY` | Envío del formulario de acceso anticipado |
 | `RESEND_FROM_EMAIL` | Remitente verificado en Resend |
 | `FORM_RECIPIENT_EMAIL` | Correo que recibe las solicitudes |

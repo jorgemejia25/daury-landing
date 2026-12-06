@@ -33,6 +33,14 @@ const en: Dictionary = {
       title: "Contact and early access",
       description: "Request early access to Daury or write to us: families, care centers, partnerships and press.",
     },
+    privacy: {
+      title: "Privacy policy",
+      description: "How Daury collects, uses and protects your data and that of the person you care for.",
+    },
+    terms: {
+      title: "Terms of service",
+      description: "The terms for using Daury, its app and this website.",
+    },
   },
   nav: {
     home: "Home",
@@ -328,6 +336,17 @@ const en: Dictionary = {
     nav: "Footer",
     country: "Guatemala",
     madeWith: "Made with love for those who care",
+    legal: "Legal",
+    contact: "Contact",
+    phone: "Phone",
+    address: "Address",
+  },
+  legal: {
+    eyebrow: "Legal",
+    updated: "Last updated",
+    toc: "On this page",
+    /** Aviso cuando el documento se muestra en otro idioma (vacío si está traducido). */
+    languageNote: "",
   },
   notFound: {
     meta: "Page not found",
