@@ -22,6 +22,15 @@ export function parseActionParams(search: string | URLSearchParams): ActionParam
   return { ok: true, mode: mode as ActionMode, oobCode, apiKey, lang };
 }
 
+/**
+ * Regreso desde la página de Firebase: la app manda `?listo=1` como continueUrl.
+ * Firebase ya verificó el correo; solo falta mostrar "Listo" y abrir la app.
+ */
+export function isVerifiedReturn(search: string | URLSearchParams): boolean {
+  const params = typeof search === "string" ? new URLSearchParams(search) : search;
+  return params.get("listo") === "1" && !params.get("oobCode");
+}
+
 export type ActionFailure = "expired" | "invalid" | "weak-password" | "network" | "unknown";
 
 /** Traduce los códigos de error de Firebase Auth a los estados que muestra la página. */

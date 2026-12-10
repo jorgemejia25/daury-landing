@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { actionFailure, actionLang, parseActionParams, passwordProblem } from "./action-params";
+import { actionFailure, actionLang, isVerifiedReturn, parseActionParams, passwordProblem } from "./action-params";
 
 describe("email action params", () => {
   it("accepts every Firebase mode with code and api key", () => {
@@ -13,6 +13,13 @@ describe("email action params", () => {
     expect(parseActionParams("?mode=verifyEmail&apiKey=key")).toEqual({ ok: false, lang: "es" });
     expect(parseActionParams("?mode=verifyEmail&oobCode=abc")).toEqual({ ok: false, lang: "es" });
     expect(parseActionParams("?mode=signIn&oobCode=abc&apiKey=key").ok).toBe(false);
+  });
+
+  it("detects the return from Firebase's own verification page", () => {
+    expect(isVerifiedReturn("?listo=1")).toBe(true);
+    expect(isVerifiedReturn("?listo=1&lang=en")).toBe(true);
+    expect(isVerifiedReturn("")).toBe(false);
+    expect(isVerifiedReturn("?mode=verifyEmail&oobCode=abc&apiKey=key&continueUrl=x&listo=1")).toBe(false);
   });
 
   it("defaults to Spanish", () => {

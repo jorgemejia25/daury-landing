@@ -16,6 +16,7 @@ import {
 import {
   actionFailure,
   MIN_PASSWORD_LENGTH,
+  isVerifiedReturn,
   parseActionParams,
   passwordProblem,
   type ActionMode,
@@ -53,7 +54,13 @@ export function EmailActionPage() {
   const searchParams = useSearchParams();
   const params = parseActionParams(searchParams.toString());
   const t = messages[params.lang];
-  const [state, setState] = useState<State>(params.ok ? { kind: "loading" } : { kind: "invalid" });
+  const [state, setState] = useState<State>(
+    params.ok
+      ? { kind: "loading" }
+      : isVerifiedReturn(searchParams)
+        ? { kind: "done", mode: "verifyEmail" }
+        : { kind: "invalid" },
+  );
   const started = useRef(false);
 
   const key = params.ok ? `${params.mode}:${params.oobCode}:${params.apiKey}` : "";
