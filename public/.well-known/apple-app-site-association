@@ -3,7 +3,7 @@
     "apps": [],
     "details": [
       {
-        "appID": "TEAMID.com.daury.app",
+        "appID": "TEAMID.cloud.daury.app",
         "paths": ["/verificar*"]
       }
     ]
