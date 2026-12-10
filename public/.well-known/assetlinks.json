@@ -1,1 +1,27 @@
-[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.daury.app","sha256_cert_fingerprints":["F7:00:4F:3B:F0:FA:E3:C3:64:BC:7B:49:3B:F0:C1:27:05:91:30:3B:83:A5:3D:37:71:44:B9:ED:F3:63:F4:D7"]}}]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "cloud.daury.app",
+      "sha256_cert_fingerprints": [
+        "D4:9D:FD:22:3F:F6:D4:39:1F:4C:A7:E9:86:0A:C8:CF:FA:C1:70:83:D9:12:DF:C8:79:76:50:2B:58:3C:FB:05",
+        "F7:00:4F:3B:F0:FA:E3:C3:64:BC:7B:49:3B:F0:C1:27:05:91:30:3B:83:A5:3D:37:71:44:B9:ED:F3:63:F4:D7"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.daury.app",
+      "sha256_cert_fingerprints": [
+        "F7:00:4F:3B:F0:FA:E3:C3:64:BC:7B:49:3B:F0:C1:27:05:91:30:3B:83:A5:3D:37:71:44:B9:ED:F3:63:F4:D7"
+      ]
+    }
+  }
+]
