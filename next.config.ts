@@ -26,6 +26,14 @@ const nextConfig: NextConfig = {
     return [
       { source: "/:path*", headers: securityHeaders },
       {
+        // Verificación de App Links (Android) y Universal Links (iOS): JSON sin redirecciones.
+        source: "/.well-known/:file(assetlinks.json|apple-app-site-association)",
+        headers: [
+          { key: "Content-Type", value: "application/json" },
+          { key: "Cache-Control", value: "public, max-age=3600" },
+        ],
+      },
+      {
         source: "/images/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },

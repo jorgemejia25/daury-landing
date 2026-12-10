@@ -28,7 +28,7 @@ function detectLocale(request: NextRequest): Locale {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (pathname === "/unirme") return NextResponse.next();
+  if (pathname === "/unirme" || pathname === "/verificar") return NextResponse.next();
   if (pathname === "/admin" || pathname.startsWith("/admin/")) {
     const response = NextResponse.next();
     response.headers.set("Cache-Control", "private, no-store");
@@ -47,6 +47,6 @@ export function proxy(request: NextRequest) {
 export const config = {
   // Todo excepto internos de Next, Vercel, API y archivos/metadatos de la raíz.
   matcher: [
-    "/((?!_next|_vercel|api|apple-icon|icon|manifest|robots|sitemap|favicon|images|.*\\.[\\w]+$).*)",
+    "/((?!_next|_vercel|\\.well-known|api|apple-icon|icon|manifest|robots|sitemap|favicon|images|.*\\.[\\w]+$).*)",
   ],
 };
