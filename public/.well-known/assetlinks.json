@@ -7,7 +7,10 @@
       "namespace": "android_app",
       "package_name": "cloud.daury.app",
       "sha256_cert_fingerprints": [
-        "F7:00:4F:3B:F0:FA:E3:C3:64:BC:7B:49:3B:F0:C1:27:05:91:30:3B:83:A5:3D:37:71:44:B9:ED:F3:63:F4:D7"
+        "F7:00:4F:3B:F0:FA:E3:C3:64:BC:7B:49:3B:F0:C1:27:05:91:30:3B:83:A5:3D:37:71:44:B9:ED:F3:63:F4:D7",
+        "1C:36:54:A5:2C:58:91:21:D6:83:38:E4:E0:57:C0:7A:CE:D0:B6:89:7C:7E:D2:A7:87:02:55:F6:9F:58:CD:23",
+        "E9:52:ED:5F:5D:63:BC:57:48:AA:5A:C6:3A:34:B5:FB:65:DF:D4:A0:F9:F3:0B:29:B9:AC:AA:B1:AF:51:D7:11",
+        "D4:9D:FD:22:3F:F6:D4:39:1F:4C:A7:E9:86:0A:C8:CF:FA:C1:70:83:D9:12:DF:C8:79:76:50:2B:58:3C:FB:05"
       ]
     }
   },
