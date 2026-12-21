@@ -90,7 +90,7 @@ export const colorRoles = [
 ] as const;
 
 export const fonts = [
-  { name: "Bricolage Grotesque", weights: "Títulos y cifras · SemiBold 600, cifras destacadas Bold 700", sample: "Aa1", family: "var(--f-display)", tracking: "-0.04em", url: "https://fonts.google.com/specimen/Bricolage+Grotesque" },
+  { name: "Bricolage Grotesque", weights: "Títulos de pantalla y cifras · ExtraBold 800", sample: "Aa1", family: "var(--f-display)", tracking: "-0.04em", url: "https://fonts.google.com/specimen/Bricolage+Grotesque" },
   { name: "Geist", weights: "Texto y botones · Regular 400, SemiBold 600, Bold 700", sample: "Aa1", family: "var(--f-sans)", tracking: "-0.03em", url: "https://fonts.google.com/specimen/Geist" },
   { name: "Geist Mono", weights: "Etiquetas en mayúsculas · SemiBold 600", sample: "AA1", family: "var(--f-mono)", tracking: "-0.04em", url: "https://fonts.google.com/specimen/Geist+Mono" },
 ];
@@ -150,8 +150,8 @@ export const mascotExpressions = [
 ];
 
 export const mascotProps = [
-  { src: "/images/brand/mascota-organiza.webp", alt: "Daury con lápiz y lista de tareas", title: "Organizando", text: "Lápiz y lista: tareas y Plan Base." },
-  { src: "/images/brand/mascota-premium.webp", alt: "Daury con sombrero y teléfono", title: "Premium", text: "Sombrero y teléfono: Plan Premium." },
+  { src: "/images/brand/mascota-organiza.webp", alt: "Daury con lápiz y lista de tareas", title: "Organizando", text: "Lápiz y lista: rutinas y tareas del día." },
+  { src: "/images/brand/mascota-premium.webp", alt: "Daury con sombrero y teléfono", title: "Plus", text: "Sombrero y teléfono: piezas de Daury Plus." },
   { src: "/images/brand/mascota-energia.webp", alt: "Daury caminando con líneas de energía", title: "Con energía", text: "Destellos azules: logros." },
 ];
 
@@ -200,17 +200,18 @@ export const tones = [
   { id: "neutral", name: "Neutro", soft: "#EEEBE3", color: "#3C3D47", ink: "#3C3D47", solid: "#3C3D47", fill: "#3C3D47" },
 ] as const;
 
+const extra = (size: number, leading: number, tracking: string): CSSProperties => ({ font: `800 ${size}px/${leading} var(--f-display)`, letterSpacing: tracking });
+
 export const screenType: TypeRow[] = [
-  { sample: "87 %", style: display(28, 1.05, "-.04em"), token: "display", font: "Bricolage SemiBold", size: "42 / 44", tracking: "-4 %" },
-  { sample: "Título de pantalla", style: display(22, 1.2, "-.03em"), token: "heading1", font: "Bricolage SemiBold", size: "30 / 36", tracking: "-3 %" },
-  { sample: "Título de sección", style: display(19, 1.2, "-.02em"), token: "heading2", font: "Bricolage SemiBold", size: "24 / 29", tracking: "-2 %" },
-  { sample: "Título de tarjeta", style: display(17, 1.25, "-.02em"), token: "heading3", font: "Bricolage SemiBold", size: "20 / 25", tracking: "-2 %" },
-  { sample: "Título de fila", style: { fontWeight: 600 }, token: "title", font: "Geist SemiBold", size: "16.5 / 22", tracking: "0" },
-  { sample: "Texto", style: {}, token: "body", font: "Geist Regular", size: "16 / 24", tracking: "0" },
-  { sample: "Texto pequeño", style: { fontSize: 14 }, token: "bodySmall", font: "Geist Regular", size: "14 / 20", tracking: "0" },
+  { sample: "87 %", style: extra(30, 1, "-.04em"), token: "display", font: "Bricolage ExtraBold", size: "38 / 38", tracking: "-3 %" },
+  { sample: "Título de pantalla", style: extra(24, 1.05, "-.03em"), token: "heading1", font: "Bricolage ExtraBold", size: "32 / 34", tracking: "-3 %" },
+  { sample: "Cifra de tarjeta", style: extra(20, 1.1, "-.02em"), token: "number", font: "Bricolage ExtraBold", size: "26 / 30", tracking: "-2 %" },
+  { sample: "Título de sección", style: { fontWeight: 600, fontSize: 17 }, token: "heading2", font: "Geist SemiBold", size: "17 / 22", tracking: "0" },
+  { sample: "Título de fila", style: { fontWeight: 700 }, token: "title", font: "Geist Bold", size: "16 / 22", tracking: "0" },
+  { sample: "Texto", style: {}, token: "body", font: "Geist Regular", size: "15 / 22", tracking: "0" },
   { sample: "Nota", style: { fontSize: 13, color: "var(--ink-soft)" }, token: "caption", font: "Geist Regular", size: "13 / 18", tracking: "0" },
-  { sample: "Botón", style: { fontWeight: 700, fontSize: 15 }, token: "button", font: "Geist Bold", size: "17 / 22", tracking: "0" },
-  { sample: "AHORA", style: eyebrowSample, token: "eyebrow", font: "Geist Mono SemiBold", size: "11 / 14", tracking: "+13 %" },
+  { sample: "Botón", style: { fontWeight: 700, fontSize: 15 }, token: "button", font: "Geist Bold", size: "16 / 22", tracking: "0" },
+  { sample: "AHORA", style: { font: "700 10px/1.3 var(--f-sans)", letterSpacing: ".14em" }, token: "micro", font: "Geist Bold, mayúsculas", size: "10 / 13", tracking: "+14 %" },
 ];
 
 export const appButtons = [
@@ -232,15 +233,47 @@ export const buttonSizes = [
 export const radii = [
   { radius: "10px", label: "xs · 10" },
   { radius: "16px", label: "md · 16 · campos" },
-  { radius: "24px", label: "xl · 24 · tarjetas" },
-  { radius: "28px", label: "xxl · 28 · hojas" },
-  { radius: "999px", label: "pill · botones" },
+  { radius: "20px", label: "lg · 20 · tarjetas y selectores" },
+  { radius: "32px", label: "xxl · 32 · hojas" },
+  { radius: "999px", label: "pill · botones y nav" },
 ];
 
+/** Borde fino de las tarjetas y selectores blancos: reemplaza a la sombra difusa. */
+export const cardEdge = "0 0 0 1px rgba(21, 22, 29, 0.06)";
+
 export const shadows = [
-  { shadow: "0 8px 18px rgba(15, 16, 29, 0.08)", label: "soft · tarjetas" },
-  { shadow: "0 18px 30px rgba(15, 16, 29, 0.22)", label: "pop · modales" },
-  { shadow: "0 12px 20px rgba(35, 88, 232, 0.45)", label: "blue · botón principal" },
+  { shadow: cardEdge, label: "edge · tarjetas y selectores" },
+  { shadow: "0 1px 2px rgba(23, 64, 168, 0.25), 0 22px 34px -20px rgba(35, 88, 232, 0.7)", label: "hero · tarjeta azul" },
+  { shadow: "0 18px 30px rgba(15, 16, 29, 0.22)", label: "pop · modales y nav" },
+];
+
+/** Ritmo vertical de las pantallas, en px. */
+export const spacing = [
+  { value: 24, label: "Margen de pantalla", note: "Izquierda y derecha, en todas las pantallas." },
+  { value: 32, label: "Antes de un título de sección", note: "Separa un bloque del siguiente." },
+  { value: 12, label: "Después del título de sección", note: "El título queda pegado a lo suyo." },
+  { value: 12, label: "Entre tarjetas y tiles", note: "Listas apiladas y rejillas." },
+  { value: 16, label: "Relleno de tarjeta", note: "Filas y tarjetas blancas." },
+];
+
+/** Elenco de personajes: uno por pantalla, siempre en el héroe. */
+export const characters = [
+  { id: "pastilla", name: "Pastilla", use: "Medicamentos" },
+  { id: "vaso", name: "Vaso", use: "Agua e hidratación" },
+  { id: "sol", name: "Sol", use: "Mañana y rutinas" },
+  { id: "luna", name: "Luna", use: "Noche y modo silencio" },
+  { id: "corazon", name: "Corazón", use: "Círculo de cuidado" },
+  { id: "campana", name: "Campana", use: "Avisos" },
+  { id: "calendario", name: "Calendario", use: "Citas" },
+  { id: "sobre", name: "Sobre", use: "Invitaciones" },
+  { id: "hoja", name: "Hoja", use: "Bienestar" },
+];
+
+/** Caras de ánimo: la única excepción a "un personaje por pantalla". */
+export const moods = [
+  { id: "animo-bien", name: "Bien", text: "Brote verde, erguido.", tone: "#1C7A43", soft: "#E7F4EC" },
+  { id: "animo-regular", name: "Regular", text: "Bloque ámbar con un rizo.", tone: "#8A5E1A", soft: "#F7EFE0" },
+  { id: "animo-mal", name: "Mal", text: "Gota coral, caída y con sudor.", tone: "#C23B3B", soft: "#FBEDEC" },
 ];
 
 export type ContrastVerdict = "ok" | "warn" | "bad";

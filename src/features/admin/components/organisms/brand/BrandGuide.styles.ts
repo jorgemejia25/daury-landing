@@ -11,7 +11,7 @@ const styles = {
 
   /* Pestañas */
   "tabbar": "tw-BrandGuide-7c41-tabbar sticky top-[var(--topbar-h)] z-[5] -my-[10px] py-[10px] [background:var(--bg)]",
-  "tabList": "tw-BrandGuide-7c41-tabList grid grid-cols-4 gap-[6px] p-[6px] rounded-[22px] bg-surface [box-shadow:var(--shadow-soft)] max-[900.02px]:grid-cols-2",
+  "tabList": "tw-BrandGuide-7c41-tabList grid grid-cols-4 gap-[6px] p-[6px] rounded-[24px] bg-surface [box-shadow:var(--shadow-edge)] max-[900.02px]:grid-cols-2",
   "tab": "tw-BrandGuide-7c41-tab flex flex-col gap-[3px] min-w-0 [padding:12px_14px] [border:0] rounded-[16px] [background:transparent] [color:var(--ink-2)] text-left cursor-pointer [transition:background-color_0.15s,_color_0.15s] [&:hover]:[background:var(--surface-2)] [&_b]:font-semibold [&_b]:text-[17px] [&_b]:leading-[1.15] [&_b]:font-display [&_b]:tracking-[-0.02em] [&_span]:overflow-hidden [&_span]:text-ellipsis [&_span]:whitespace-nowrap [&_span]:[color:var(--ink-mute)] [&_span]:font-normal [&_span]:text-[12.5px] [&_span]:leading-[1.3] [&_span]:font-sans [&[data-selected]]:bg-brand [&[data-selected]]:[color:var(--white)] [&[data-selected]_span]:[color:rgba(255,_255,_255,_0.8)]",
   "panel": "tw-BrandGuide-7c41-panel flex flex-col gap-[72px] pt-[24px] [&:focus-visible]:outline-none",
 
@@ -25,7 +25,7 @@ const styles = {
   "h3Small": "tw-BrandGuide-7c41-h3Small m-0 text-ink font-semibold text-[17px] leading-[1.25] font-display tracking-[-0.02em]",
   "lede": "tw-BrandGuide-7c41-lede m-0 max-w-[62ch] text-ink-soft font-normal text-[17px] leading-[1.5] font-sans text-pretty",
   "small": "tw-BrandGuide-7c41-small m-0 text-ink-soft font-normal text-[13.5px] leading-[1.45] font-sans [&_b]:text-ink [&_code]:font-mono [&_code]:text-[0.9em]",
-  "card": "tw-BrandGuide-7c41-card min-w-0 p-[24px] rounded-[var(--r-xl)] bg-surface [box-shadow:var(--shadow-soft)]",
+  "card": "tw-BrandGuide-7c41-card min-w-0 p-[24px] rounded-[20px] bg-surface [box-shadow:var(--shadow-edge)]",
   "col": "tw-BrandGuide-7c41-col flex flex-col gap-[14px] min-w-0",
   "row": "tw-BrandGuide-7c41-row flex flex-wrap items-center justify-between gap-[10px]",
   "grid2": "tw-BrandGuide-7c41-grid2 grid gap-[16px] [grid-template-columns:repeat(auto-fit,_minmax(min(100%,_420px),_1fr))]",
@@ -49,7 +49,7 @@ const styles = {
 
   /* Rutas por público */
   "routes": "tw-BrandGuide-7c41-routes grid gap-[12px] [grid-template-columns:repeat(auto-fit,_minmax(min(100%,_240px),_1fr))]",
-  "route": "tw-BrandGuide-7c41-route flex flex-col gap-[6px] p-[18px] rounded-[20px] bg-surface [box-shadow:var(--shadow-soft)] [color:var(--ink-2)] no-underline [transition:box-shadow_0.15s] [&:hover]:[box-shadow:inset_0_0_0_2px_var(--blue),_var(--shadow-soft)] [&_b]:text-ink [&_b]:font-semibold [&_b]:text-[18px] [&_b]:leading-[1.2] [&_b]:font-display [&_b]:tracking-[-0.02em] [&_span]:text-ink-soft [&_span]:text-[13.5px] [&_span]:leading-[1.45] [&_em]:mt-[6px] [&_em]:not-italic [&_em]:text-brand [&_em]:font-semibold [&_em]:text-[12px] [&_em]:leading-[1] [&_em]:font-mono [&_em]:tracking-[0.06em] [&_em]:uppercase",
+  "route": "tw-BrandGuide-7c41-route flex flex-col gap-[6px] p-[18px] rounded-[20px] bg-surface [box-shadow:var(--shadow-edge)] [color:var(--ink-2)] no-underline [transition:box-shadow_0.15s] [&:hover]:[box-shadow:inset_0_0_0_2px_var(--blue)] [&_b]:text-ink [&_b]:font-semibold [&_b]:text-[18px] [&_b]:leading-[1.2] [&_b]:font-display [&_b]:tracking-[-0.02em] [&_span]:text-ink-soft [&_span]:text-[13.5px] [&_span]:leading-[1.45] [&_em]:mt-[6px] [&_em]:not-italic [&_em]:text-brand [&_em]:font-semibold [&_em]:text-[12px] [&_em]:leading-[1] [&_em]:font-mono [&_em]:tracking-[0.06em] [&_em]:uppercase",
 
   /* Logo */
   "logos": "tw-BrandGuide-7c41-logos grid gap-[12px] m-0 p-0 list-none [grid-template-columns:repeat(auto-fit,_minmax(min(100%,_170px),_1fr))]",
@@ -121,10 +121,39 @@ const styles = {
   "btnRow": "tw-BrandGuide-7c41-btnRow flex flex-wrap items-center gap-[10px] m-0 p-0 list-none",
   "appButton": "tw-BrandGuide-7c41-appButton inline-flex items-center justify-center rounded-full font-bold leading-[22px] font-sans whitespace-nowrap select-none",
   "appChip": "tw-BrandGuide-7c41-appChip inline-flex items-center gap-[6px] h-[32px] [padding:0_12px] rounded-full font-semibold text-[13px] leading-[1] font-sans [&_i]:w-[7px] [&_i]:h-[7px] [&_i]:rounded-full",
-  "listRow": "tw-BrandGuide-7c41-listRow grid [grid-template-columns:46px_minmax(0,_1fr)_auto] gap-[14px] items-center py-[12px] [&+&]:[border-top:1px_solid_var(--rule)] [&_b]:block [&_b]:text-ink [&_b]:font-semibold [&_b]:text-[16.5px] [&_div_span]:text-ink-soft [&_div_span]:text-[13px]",
+  "listRow": "tw-BrandGuide-7c41-listRow grid [grid-template-columns:46px_minmax(0,_1fr)_auto] gap-[12px] items-center py-[12px] [&+&]:[border-top:1px_solid_#f0eee9] [&_b]:block [&_b]:[color:#15161d] [&_b]:font-bold [&_b]:text-[16px] [&_b]:leading-[1.3] [&_div_span]:[color:#5e5f6a] [&_div_span]:text-[13px]",
   "tile": "tw-BrandGuide-7c41-tile grid place-items-center w-[46px] h-[46px] rounded-[15px]",
   "radii": "tw-BrandGuide-7c41-radii flex flex-wrap gap-[14px] m-0 p-0 list-none [&_li]:flex [&_li]:flex-col [&_li]:items-start [&_li]:gap-[6px] [&_li]:text-ink-soft [&_li]:text-[12.5px] [&_i]:block [&_i]:w-[56px] [&_i]:h-[56px] [&_i]:bg-brand-soft [&_i]:[box-shadow:inset_0_0_0_2px_var(--blue)]",
-  "shadows": "tw-BrandGuide-7c41-shadows flex flex-wrap gap-[20px] m-0 p-0 list-none [&_li]:flex [&_li]:flex-col [&_li]:gap-[8px] [&_li]:text-ink-soft [&_li]:text-[12.5px] [&_i]:block [&_i]:w-[64px] [&_i]:h-[64px] [&_i]:rounded-[16px] [&_i]:[background:#fff]",
+  "shadows": "tw-BrandGuide-7c41-shadows flex flex-wrap gap-[20px] m-0 p-0 list-none [&_li]:flex [&_li]:flex-col [&_li]:gap-[8px] [&_li]:text-ink-soft [&_li]:text-[12.5px] [&_i]:block [&_i]:w-[64px] [&_i]:h-[64px] [&_i]:rounded-[20px] [&_i]:[background:#fff]",
+  /* App replicas: the cream stage stands for a phone screen, so it keeps the app's light colors in both themes */
+  "screen": "tw-BrandGuide-7c41-screen flex flex-col gap-[12px] p-[24px] rounded-[20px] [background:#f3f1ec] max-[600.02px]:p-[16px]",
+  "edgeCard": "tw-BrandGuide-7c41-edgeCard min-w-0 flex flex-col gap-[4px] p-[16px] rounded-[20px] [background:#ffffff] [color:#15161d] [box-shadow:0_0_0_1px_rgba(21,_22,_29,_0.06)]",
+  "edgeList": "tw-BrandGuide-7c41-edgeList gap-0! [padding:4px_16px]!",
+  "micro": "tw-BrandGuide-7c41-micro font-bold text-[10px] leading-[1.3] font-sans tracking-[0.14em] uppercase",
+  "statNumber": "tw-BrandGuide-7c41-statNumber font-extrabold text-[30px] leading-[1.05] font-display tracking-[-0.03em] [font-variant-numeric:tabular-nums] [&_small]:font-semibold [&_small]:text-[14px] [&_small]:font-sans [&_small]:tracking-normal [&_small]:[color:#5e5f6a]",
+  "statNote": "tw-BrandGuide-7c41-statNote text-[13px] leading-[1.4] [color:#5e5f6a]",
+  "heroCard": "tw-BrandGuide-7c41-heroCard relative flex flex-col overflow-hidden rounded-[28px] [background-color:#2358e8] [background-image:radial-gradient(120%_90%_at_0%_0%,_rgba(255,_255,_255,_0.16),_rgba(255,_255,_255,_0)_62%)] [box-shadow:0_1px_2px_rgba(23,_64,_168,_0.25),_0_22px_34px_-20px_rgba(35,_88,_232,_0.7)] [color:#ffffff]",
+  "heroBody": "tw-BrandGuide-7c41-heroBody grid [grid-template-columns:minmax(0,_1fr)_auto] gap-[12px] items-center [padding:18px_18px_16px] [&_.tw-BrandGuide-7c41-micro]:[color:rgba(255,_255,_255,_0.8)] [&_b]:block [&_b]:mt-[6px] [&_b]:font-extrabold [&_b]:text-[26px] [&_b]:leading-[1.05] [&_b]:font-display [&_b]:tracking-[-0.02em] [&_p]:m-0 [&_p]:mt-[4px] [&_p]:text-[14px] [&_p]:[color:rgba(255,_255,_255,_0.85)]",
+  "heroDisc": "tw-BrandGuide-7c41-heroDisc grid place-items-center w-[64px] h-[64px] rounded-full [background:#ffffff] [&_img]:w-[46px] [&_img]:h-[46px]",
+  "heroFoot": "tw-BrandGuide-7c41-heroFoot flex items-center justify-between h-[42px] mx-[18px] [border-top:1px_solid_rgba(255,_255,_255,_0.2)] [color:rgba(255,_255,_255,_0.8)] font-bold text-[10px] leading-[1] font-sans tracking-[0.13em] uppercase [font-variant-numeric:tabular-nums]",
+  "leadTile": "tw-BrandGuide-7c41-leadTile grid place-items-center w-[46px] h-[46px] rounded-[14px] font-bold text-[13px] leading-[1] font-sans [font-variant-numeric:tabular-nums]",
+  "leadDate": "tw-BrandGuide-7c41-leadDate flex flex-col items-center justify-center gap-[2px] font-extrabold text-[17px] font-display [&_small]:font-bold [&_small]:text-[9.5px] [&_small]:font-sans [&_small]:tracking-[0.12em] [&_small]:uppercase",
+  "leadAvatar": "tw-BrandGuide-7c41-leadAvatar grid place-items-center w-[46px] h-[46px] rounded-full [background:#7257e8] [color:#ffffff] font-bold text-[18px] leading-[1] font-display",
+  "seg": "tw-BrandGuide-7c41-seg flex gap-[2px] p-[4px] rounded-full [background:#ffffff] [box-shadow:0_0_0_1px_rgba(21,_22,_29,_0.06)] [&_span]:flex-1 [&_span]:grid [&_span]:place-items-center [&_span]:h-[40px] [&_span]:rounded-full [&_span]:[color:#15161d] [&_span]:font-semibold [&_span]:text-[14px] [&_span]:leading-[1] [&_span]:font-sans [&_span]:whitespace-nowrap [&_span[data-active]]:[background:#2358e8] [&_span[data-active]]:[color:#ffffff]",
+  "setting": "tw-BrandGuide-7c41-setting flex items-center justify-between gap-[12px] py-[12px] [&+&]:[border-top:1px_solid_#f0eee9] [&_>_span:first-child]:text-[13px] [&_>_span:first-child]:leading-[1.4] [&_>_span:first-child]:[color:#5e5f6a] [&_b]:block [&_b]:[color:#15161d] [&_b]:font-bold [&_b]:text-[15px]",
+  "toggle": "tw-BrandGuide-7c41-toggle flex flex-none w-[52px] h-[32px] p-[3px] rounded-full [background:#d6d4cc] [&[data-on]]:justify-end [&[data-on]]:[background:#2358e8] [&_i]:w-[26px] [&_i]:h-[26px] [&_i]:rounded-full [&_i]:[background:#ffffff] [&_i]:[box-shadow:0_1px_3px_rgba(0,_0,_0,_0.2)]",
+  "navBar": "tw-BrandGuide-7c41-navBar flex items-center justify-between h-[64px] [padding:0_8px] rounded-full [background:#15161d] [box-shadow:0_12px_28px_rgba(21,_22,_29,_0.22)]",
+  "navItem": "tw-BrandGuide-7c41-navItem flex items-center justify-center gap-[8px] w-[48px] h-[48px] rounded-full [color:#b4b5bd] font-bold text-[14px] leading-[1] font-sans [&[data-active]]:w-auto [&[data-active]]:[padding:0_18px_0_14px] [&[data-active]]:[background:#ffffff] [&[data-active]]:[color:#15161d]",
+
+  /* Ritmo */
+  "spaceList": "tw-BrandGuide-7c41-spaceList flex flex-col m-0 p-0 list-none [&_li]:grid [&_li]:[grid-template-columns:88px_minmax(0,_1fr)] [&_li]:gap-[16px] [&_li]:items-start [&_li]:py-[14px] [&_li+li]:[border-top:1px_solid_var(--rule)] [&_li_>_span:last-child]:flex [&_li_>_span:last-child]:flex-col [&_li_>_span:last-child]:gap-[2px] [&_b]:text-ink [&_b]:font-semibold [&_b]:text-[15px] [&_li_>_span:last-child_>_span]:text-ink-soft [&_li_>_span:last-child_>_span]:text-[13.5px] [&_li_>_span:last-child_>_span]:leading-[1.45]",
+  "spaceValue": "tw-BrandGuide-7c41-spaceValue text-ink font-extrabold text-[32px] leading-[1] font-display tracking-[-0.03em] [font-variant-numeric:tabular-nums] [&_small]:ml-[2px] [&_small]:text-ink-soft [&_small]:font-semibold [&_small]:text-[13px] [&_small]:font-sans [&_small]:tracking-normal",
+  "spaceBar": "tw-BrandGuide-7c41-spaceBar block max-w-full h-[12px] mt-[8px] rounded-[4px] bg-brand-soft [box-shadow:inset_0_0_0_2px_var(--blue)]",
+
+  /* Personajes */
+  "cast": "tw-BrandGuide-7c41-cast grid gap-[12px] m-0 p-0 list-none [grid-template-columns:repeat(auto-fill,_minmax(min(100%,_88px),_1fr))] [&_li]:flex [&_li]:flex-col [&_li]:gap-[8px] [&_li_>_span:last-child]:flex [&_li_>_span:last-child]:flex-col [&_li_>_span:last-child]:gap-[2px] [&_b]:block [&_b]:text-ink [&_b]:font-semibold [&_b]:text-[14px] [&_li_>_span:last-child_>_span]:text-ink-soft [&_li_>_span:last-child_>_span]:text-[12.5px] [&_li_>_span:last-child_>_span]:leading-[1.4]",
+  "castStage": "tw-BrandGuide-7c41-castStage grid place-items-center [aspect-ratio:1] rounded-[20px] [background:#f3f1ec] [&_img]:w-[58%] [&_img]:h-auto",
+  "moods": "tw-BrandGuide-7c41-moods grid grid-cols-3 gap-[12px] m-0 p-0 list-none max-[600.02px]:grid-cols-1 [&_li]:flex [&_li]:flex-col [&_li]:items-center [&_li]:gap-[6px] [&_li]:[padding:18px_14px] [&_li]:rounded-[20px] [&_li]:text-center [&_img]:w-[72px] [&_img]:h-[72px] [&_b]:font-bold [&_b]:text-[15px] [&_b]:font-sans [&_span]:text-[12.5px] [&_span]:leading-[1.4] [&_span]:[color:#3c3d47]",
   "contrastSample": "tw-BrandGuide-7c41-contrastSample inline-flex items-center justify-center min-w-[92px] h-[32px] [padding:0_12px] rounded-[10px] font-bold text-[13px] leading-[1] font-sans [&[data-outline]]:[box-shadow:inset_0_0_0_1px_#e8e5dd]",
 };
 
