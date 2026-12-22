@@ -23,7 +23,7 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
     setMenuOpen(false);
   }
 
-  const current = pages.find((p) => p.path && pathname.startsWith(`/${lang}${p.path}`)) ?? pages[0];
+  const current = pages.find((p) => (p.path ? pathname.startsWith(`/${lang}${p.path}`) : pathname === `/${lang}`));
 
   useEffect(() => {
     const header = headerRef.current;

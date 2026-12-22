@@ -113,6 +113,9 @@
 
   /* Sombras (Shadows) */
   --shadow-soft: var(--shadow-xs);
+
+  /* Fine card edge from the app: white cards and selectors */
+  --shadow-edge: 0 0 0 1px rgba(21, 22, 29, 0.06);
   --shadow-pop: 0 18px 40px -8px rgba(15, 16, 29, 0.22);
   --shadow-blue: 0 1px 2px rgba(23, 64, 168, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   --shadow-coral: 0 12px 24px -8px rgba(224, 75, 75, 0.4);
@@ -192,6 +195,7 @@
 
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-edge: 0 0 0 1px rgba(255, 255, 255, 0.06);
   --shadow-pop: 0 18px 44px -10px rgba(0, 0, 0, 0.7);
   --shadow-menu: 0 0 0 1px var(--rule-strong), 0 14px 36px -12px rgba(0, 0, 0, 0.75);
   --shadow-blue: 0 1px 2px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.14);
@@ -252,6 +256,7 @@
 
     --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-edge: 0 0 0 1px rgba(255, 255, 255, 0.06);
     --shadow-pop: 0 18px 44px -10px rgba(0, 0, 0, 0.7);
     --shadow-menu: 0 0 0 1px var(--rule-strong), 0 14px 36px -12px rgba(0, 0, 0, 0.75);
     --shadow-blue: 0 1px 2px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.14);

@@ -33,6 +33,14 @@ const de: Dictionary = {
       title: "Kontakt und früher Zugang",
       description: "Fordere frühen Zugang zu Daury an oder schreib uns: Familien, Pflegeeinrichtungen, Partnerschaften und Presse.",
     },
+    privacy: {
+      title: "Datenschutzerklärung",
+      description: "Wie Daury deine Daten und die der betreuten Person erhebt, nutzt und schützt.",
+    },
+    terms: {
+      title: "Nutzungsbedingungen",
+      description: "Die Bedingungen für die Nutzung von Daury, der App und dieser Website.",
+    },
   },
   nav: {
     home: "Start",
@@ -328,6 +336,17 @@ const de: Dictionary = {
     nav: "Fußzeile",
     country: "Guatemala",
     madeWith: "Mit Liebe gemacht für alle, die pflegen",
+    legal: "Rechtliches",
+    contact: "Kontakt",
+    phone: "Telefon",
+    address: "Adresse",
+  },
+  legal: {
+    eyebrow: "Rechtliches",
+    updated: "Zuletzt aktualisiert",
+    toc: "Auf dieser Seite",
+    /** Aviso cuando el documento se muestra en otro idioma (vacío si está traducido). */
+    languageNote: "Dieses Dokument ist auf Spanisch und Englisch verfügbar. Bei Abweichungen gilt die spanische Fassung.",
   },
   notFound: {
     meta: "Seite nicht gefunden",

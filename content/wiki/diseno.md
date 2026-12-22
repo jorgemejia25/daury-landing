@@ -15,7 +15,7 @@ Los componentes reutilizan las variables de `src/styles/tokens.css` para conserv
 
 **Bricolage Grotesque** da carácter a los títulos. **Geist** mantiene la lectura clara y **Geist Mono** acompaña los detalles técnicos.
 
-Los contenedores tienen esquinas redondeadas, los botones principales usan forma de píldora y el espacio ayuda a distinguir lo importante.
+Las tarjetas blancas tienen esquinas de 20 px y un borde fino en lugar de sombra, los botones principales usan forma de píldora y el espacio ayuda a distinguir lo importante: 24 px de margen, 32 px antes de cada sección y 12 px entre tarjetas.
 
 ## Interacción
 

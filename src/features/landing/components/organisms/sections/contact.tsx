@@ -2,7 +2,7 @@ import { Icon } from "@/ui/atoms/Icon";
 import { Arrow } from "@/ui/atoms/Arrow";
 import { EarlyAccessForm } from "@/features/landing/components/organisms/EarlyAccessForm";
 import type { SectionProps } from "./types";
-import { site } from "@/lib/site";
+import { addressLine, site } from "@/lib/site";
 
 const cardIcons = ["favorite", "apartment", "handshake"];
 
@@ -42,6 +42,10 @@ export function ContactSection({ t, lang }: SectionProps) {
             <Icon name="mail" size={22} />
             {site.email}
           </a>
+          <p className={"l-contact--meta m-0 flex flex-wrap gap-x-[20px] gap-y-[6px] text-[17px] [color:var(--ink-2)] [&_a]:font-bold [&_a]:text-ink [&_a]:no-underline [&_a:hover]:underline [&_a:hover]:[text-underline-offset:4px]"}>
+            <a href={site.phone.href} aria-label={`${t.footer.phone}: ${site.phone.display}`}>{site.phone.display}</a>
+            <span aria-label={`${t.footer.address}: ${addressLine}`}>{addressLine}</span>
+          </p>
         </div>
 
         <div id="acceso" className={"l-contact--form sticky [top:calc(var(--header-h)_+_32px)] flex flex-col gap-[16px] [padding:clamp(28px,_4vw,_44px)] rounded-[44px] bg-brand [color:#fff] max-[960.02px]:static l-hero--in motion-safe:[animation:landing-rise_1s_var(--ease)_both] motion-safe:[&:nth-child(2)]:[animation-delay:.08s] motion-safe:[&:nth-child(3)]:[animation-delay:.16s] motion-safe:[&:nth-child(4)]:[animation-delay:.24s] motion-safe:[&:nth-child(5)]:[animation-delay:.32s]"}>

@@ -6,10 +6,10 @@ const timed = { title: "Sync", description: "Revisar avances", calendarId: "c", 
 
 describe("Google Calendar", () => {
   test("eventos con hora: zona de Guatemala, Meet como ubicación y enlace a la reunión", () => {
-    const body = googleEventBody(timed, { attendees: ["a@gmail.com"], meetingUrl: "https://daury.app/admin/reuniones/x" });
+    const body = googleEventBody(timed, { attendees: ["a@gmail.com"], meetingUrl: "https://daury.cloud/admin/reuniones/x" });
     expect(body.start).toEqual({ dateTime: timed.start, date: null, timeZone: "America/Guatemala" });
     expect(body.location).toBe(timed.meetUrl);
-    expect(body.description).toBe("Revisar avances\n\nAgenda y preguntas: https://daury.app/admin/reuniones/x");
+    expect(body.description).toBe("Revisar avances\n\nAgenda y preguntas: https://daury.cloud/admin/reuniones/x");
     expect(body.attendees).toEqual([{ email: "a@gmail.com" }]);
     expect(body).not.toHaveProperty("conferenceData");
   });

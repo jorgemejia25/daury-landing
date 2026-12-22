@@ -33,6 +33,14 @@ const pt: Dictionary = {
       title: "Contato e acesso antecipado",
       description: "Peça acesso antecipado ao Daury ou escreva para nós: famílias, instituições de cuidado, parcerias e imprensa.",
     },
+    privacy: {
+      title: "Política de privacidade",
+      description: "Como a Daury coleta, usa e protege seus dados e os da pessoa de quem você cuida.",
+    },
+    terms: {
+      title: "Termos de serviço",
+      description: "As condições para usar a Daury, seu app e este site.",
+    },
   },
   nav: {
     home: "Início",
@@ -328,6 +336,17 @@ const pt: Dictionary = {
     nav: "Rodapé",
     country: "Guatemala",
     madeWith: "Feito com carinho para quem cuida",
+    legal: "Legal",
+    contact: "Contato",
+    phone: "Telefone",
+    address: "Endereço",
+  },
+  legal: {
+    eyebrow: "Legal",
+    updated: "Última atualização",
+    toc: "Nesta página",
+    /** Aviso cuando el documento se muestra en otro idioma (vacío si está traducido). */
+    languageNote: "Este documento está disponível em espanhol e em inglês. Em caso de divergência, prevalece a versão em espanhol.",
   },
   notFound: {
     meta: "Página não encontrada",

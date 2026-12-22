@@ -1,10 +1,12 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, test, vi } from "vitest";
+import { characters, moods } from "@/features/admin/lib/brand";
 import { mascotMasterPrompt } from "@/features/admin/lib/brand-prompts";
 import { BrandTabs } from "./BrandTabs";
 import { ColorChipButton } from "./ColorChips";
 import { MascotPrompts } from "./MascotPrompts";
+import { ProductPanel } from "./ProductPanel";
 
 function mockClipboard() {
   const writeText = vi.fn().mockResolvedValue(undefined);
@@ -49,6 +51,19 @@ describe("guía de marca", () => {
     render(<BrandTabs panels={panels} />);
     window.location.hash = "producto";
     await waitFor(() => expect(screen.getByRole("tab", { name: /Producto/ }).getAttribute("aria-selected")).toBe("true"));
+  });
+
+  test("el panel Producto muestra el elenco, las caras de ánimo y el ritmo", () => {
+    render(<ProductPanel />);
+    const cast = screen.getByRole("heading", { name: "Elenco" }).closest("div")?.parentElement;
+    for (const character of characters) {
+      expect(within(cast as HTMLElement).getByText(character.name)).toBeTruthy();
+    }
+    for (const mood of moods) {
+      expect(screen.getByText(mood.name)).toBeTruthy();
+    }
+    expect(screen.getByRole("heading", { name: "Ritmo y espaciado" })).toBeTruthy();
+    expect(screen.getByText("Margen de pantalla")).toBeTruthy();
   });
 
   test("el prompt maestro de la mascota cambia de idioma", async () => {

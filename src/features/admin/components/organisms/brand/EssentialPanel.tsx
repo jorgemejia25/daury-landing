@@ -106,7 +106,7 @@ export function EssentialPanel() {
         id="tipografia"
         eyebrow="Identidad"
         title="Tipografía"
-        lede="Tres fuentes gratuitas de Google Fonts y ninguna otra. Los tamaños exactos están en Redes (lienzo de 1080 px) y en Producto (pantallas)."
+        lede="Tres fuentes gratuitas de Google Fonts, más Caveat solo para las notas del onboarding. Los tamaños exactos están en Redes (lienzo de 1080 px) y en Producto (pantallas)."
       >
         <div className={styles.grid3}>
           {fonts.map((font) => (
@@ -123,9 +123,11 @@ export function EssentialPanel() {
         <Kit label="Reglas de texto">
           <Bullets
             items={[
-              "Títulos en Bricolage SemiBold; Bold solo para cifras destacadas.",
+              "En la app: títulos de pantalla y cifras en Bricolage ExtraBold; títulos de sección en Geist SemiBold 17.",
+              "En redes y piezas: títulos en Bricolage SemiBold, como indica la pestaña Redes.",
               "Alineado a la izquierda. Solo las cifras grandes pueden ir centradas.",
-              "Mayúsculas sostenidas solo en la etiqueta (Geist Mono, espaciado +13 %).",
+              "Mayúsculas sostenidas solo en etiquetas cortas (Geist Mono en piezas, Geist Bold en la app).",
+              "Caveat, la letra a mano, solo en las notas adhesivas del onboarding.",
             ]}
           />
         </Kit>
